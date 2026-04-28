@@ -1,0 +1,29 @@
+http:
+  routers:
+    joshckh-site:
+      rule: "Host(`joshckh.cloud`) || Host(`www.joshckh.cloud`)"
+      service: "joshckh-site"
+      entryPoints:
+        - "web"
+        - "websecure"
+      tls:
+        certResolver: "mytlschallenge"
+      middlewares:
+        - "joshckh-site-headers"
+
+  services:
+    joshckh-site:
+      loadBalancer:
+        servers:
+          - url: "http://joshckh-site:80"
+
+  middlewares:
+    joshckh-site-headers:
+      headers:
+        SSLRedirect: true
+        STSSeconds: 315360000
+        browserXSSFilter: true
+        contentTypeNosniff: true
+        forceSTSHeader: true
+        STSIncludeSubdomains: true
+        STSPreload: true
